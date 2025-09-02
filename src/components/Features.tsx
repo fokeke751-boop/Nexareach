@@ -53,11 +53,11 @@ const Features = () => {
               className="feature-card group animate-float"
               style={{ animationDelay: `${index * 0.2}s` }}
             >
-              {/* Phone Card Container */}
-              <div className="phone-card animate-rotate-y mb-6" 
-                   style={{ animationDelay: `${index * 2}s` }}>
-                {/* Phone Screen */}
-                <div className="relative bg-black rounded-[1.5rem] overflow-hidden aspect-[9/16]">
+               {/* Phone Card Container */}
+               <div className="phone-card animate-rotate-y mb-4 max-w-[180px] mx-auto" 
+                    style={{ animationDelay: `${index * 2}s` }}>
+                 {/* Phone Screen */}
+                 <div className="relative bg-black rounded-[1.2rem] overflow-hidden aspect-[9/16]">
                   <img 
                     src={feature.image} 
                     alt={feature.title}
