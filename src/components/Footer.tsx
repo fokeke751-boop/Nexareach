@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 const Footer = () => {
   return (
     <footer className="py-20 px-4 relative">
-      <div className="container mx-auto max-w-6xl">
+      <div className="w-full max-w-6xl mx-auto">
         {/* Main CTA Section */}
         <div className="text-center mb-16 p-12 bg-gradient-to-br from-primary/5 to-accent/5 rounded-3xl border border-primary/20">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">

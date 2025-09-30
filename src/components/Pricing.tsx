@@ -54,7 +54,7 @@ const Pricing = () => {
 
   return (
     <section className="py-24 px-4 relative section-glow">
-      <div className="container mx-auto max-w-7xl">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">

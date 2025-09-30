@@ -33,7 +33,7 @@ const Features = () => {
 
   return (
     <section className="py-24 px-4 relative section-glow">
-      <div className="container mx-auto">
+      <div className="w-full">
         {/* Section Header */}
         <div className="text-center mb-20 max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
@@ -54,8 +54,7 @@ const Features = () => {
               style={{ animationDelay: `${index * 0.2}s` }}
             >
                {/* Phone Card Container */}
-               <div className="phone-card animate-rotate-y mb-4 max-w-[180px] mx-auto" 
-                    style={{ animationDelay: `${index * 2}s` }}>
+               <div className="phone-card mb-4 max-w-[180px] mx-auto transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2">
                  {/* Phone Screen */}
                  <div className="relative bg-black rounded-[1.2rem] overflow-hidden aspect-[9/16]">
                   <img 
