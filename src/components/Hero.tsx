@@ -1,13 +1,12 @@
 import { Button } from "@/components/ui/button";
-
 const Hero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center px-4">
+  return <section className="relative min-h-screen flex items-center justify-center px-4">
       <div className="container mx-auto text-center">
         <div className="space-y-8 max-w-4xl mx-auto">
           {/* Main Headline */}
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white">
-            <span className="block">Scale Your</span>
+            <span className="block">
+Scale Your</span>
             <span className="block glow-text animate-pulse-glow">
               Social Presence
             </span>
@@ -49,8 +48,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
