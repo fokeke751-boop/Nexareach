@@ -1,7 +1,14 @@
-import automationImage from "@/assets/automation-feature.jpg";
-import analyticsImage from "@/assets/analytics-feature.jpg";
-import schedulingImage from "@/assets/scheduling-feature.jpg";
-import engagementImage from "@/assets/engagement-feature.jpg";
+import automationImage from "@/assets/automation-workflow.jpg";
+import analyticsImage from "@/assets/facebook-analytics.jpg";
+import schedulingImage from "@/assets/content-calendar.jpg";
+import engagementImage from "@/assets/instagram-engagement.jpg";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const Features = () => {
   const features = [
@@ -9,33 +16,29 @@ const Features = () => {
       title: "Smart Automation",
       description: "Automate posting, engagement, and responses across all platforms",
       image: automationImage,
-      color: "from-primary to-secondary"
     },
     {
       title: "Advanced Analytics",
       description: "Track performance, growth metrics, and audience insights",
       image: analyticsImage,
-      color: "from-secondary to-accent"
     },
     {
       title: "Content Scheduling", 
       description: "Plan and schedule content across multiple social platforms",
       image: schedulingImage,
-      color: "from-accent to-primary"
     },
     {
       title: "Engagement Tools",
       description: "Manage comments, messages, and community interactions",
       image: engagementImage,
-      color: "from-brand-purple to-brand-cyan"
     }
   ];
 
   return (
-    <section className="py-24 px-4 relative section-glow">
+    <section className="py-24 relative section-glow overflow-hidden">
       <div className="w-full">
         {/* Section Header */}
-        <div className="text-center mb-20 max-w-3xl mx-auto">
+        <div className="text-center mb-16 max-w-3xl mx-auto px-4">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Everything you need to{" "}
             <span className="glow-text">dominate social media</span>
@@ -45,46 +48,55 @@ const Features = () => {
           </p>
         </div>
 
-        {/* Feature Cards Grid */}
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
-          {features.map((feature, index) => (
-            <div 
-              key={feature.title}
-              className="feature-card group animate-float"
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-               {/* Phone Card Container */}
-               <div className="phone-card mb-4 max-w-[180px] mx-auto transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2">
-                 {/* Phone Screen */}
-                 <div className="relative bg-black rounded-[1.2rem] overflow-hidden aspect-[9/16]">
-                  <img 
-                    src={feature.image} 
-                    alt={feature.title}
-                    className="w-full h-full object-cover"
-                  />
-                  {/* Screen Glow */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-20 mix-blend-overlay`} />
-                </div>
-                
-                {/* Phone Notch */}
-                <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-16 h-1.5 bg-zinc-600 rounded-full" />
-              </div>
+        {/* Horizontal Scrolling Features */}
+        <div className="relative">
+          {/* Left Fade */}
+          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          
+          {/* Right Fade */}
+          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-              {/* Feature Info */}
-              <div className="text-center space-y-3">
-                <h3 className="text-xl font-semibold text-foreground">
-                  {feature.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            </div>
-          ))}
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {features.map((feature) => (
+                <CarouselItem key={feature.title} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <div className="p-6 space-y-6">
+                    {/* Feature Info */}
+                    <div className="text-center space-y-4">
+                      <h3 className="text-2xl md:text-3xl font-bold text-foreground">
+                        {feature.title}
+                      </h3>
+                      <p className="text-muted-foreground text-base leading-relaxed max-w-md mx-auto">
+                        {feature.description}
+                      </p>
+                    </div>
+
+                    {/* Feature Image */}
+                    <div className="relative rounded-2xl overflow-hidden shadow-elegant group">
+                      <img 
+                        src={feature.image} 
+                        alt={feature.title}
+                        className="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-4 z-20" />
+            <CarouselNext className="right-4 z-20" />
+          </Carousel>
         </div>
 
         {/* Call to Action */}
-        <div className="text-center mt-20">
+        <div className="text-center mt-20 px-4">
           <p className="text-muted-foreground mb-6">
             Join thousands of creators already growing with NEXAREACH
           </p>
